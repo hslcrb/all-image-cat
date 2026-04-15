@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "It's Cat Democracy 🐱",
+  "version": "1.0",
+  "description": "모든 웹사이트의 이미지를 고양이로 바꿉니다.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "statics/ItsCatDemocracy-01.webp",
+      "48": "statics/ItsCatDemocracy-01.webp",
+      "128": "statics/ItsCatDemocracy-01.webp"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["statics/ItsCatDemocracy-01.webp"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "icons": {
+    "16": "statics/ItsCatDemocracy-01.webp",
+    "48": "statics/ItsCatDemocracy-01.webp",
+    "128": "statics/ItsCatDemocracy-01.webp"
+  }
+}
