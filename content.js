@@ -55,7 +55,7 @@
     // <img>
     root$.querySelectorAll('img').forEach(replaceImage);
     // <source> inside <picture>
-    root$.querySelectorAll('source').forEach(s => {
+    root$.querySelectorAll('picture > source').forEach(s => {
       s.srcset = CAT_URL;
       s.removeAttribute('media');
       s.removeAttribute('type');
@@ -112,7 +112,8 @@
     });
   });
 
-  observer.observe(document.documentElement, {
+  // At document_start the root element may not exist yet.
+  observer.observe(document, {
     childList: true,
     subtree: true,
     attributes: true,
